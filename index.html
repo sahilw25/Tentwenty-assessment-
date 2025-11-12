@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <!-- Essential Meta Tags -->
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="TenTwenty Farms – delivering fresh, naturally grown produce directly from our farms to your hands. Discover quality, sustainability, and care.">
+  <meta name="keywords" content="farm, organic, sustainable, agriculture, fresh produce, TenTwenty Farms">
+  <meta name="author" content="TenTwenty Farms">
+
+  <!-- Open Graph for Social Sharing -->
+  <meta property="og:title" content="TenTwenty Farms – From Our Farms To Your Hands">
+  <meta property="og:description" content="Experience quality produce from nature, grown with care at TenTwenty Farms.">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=800&q=80">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://tentwentyfarms.com">
+
+  <title>TenTwenty Farms | From Our Farms To Your Hands</title>
+
+  <!-- Favicon -->
+  <link rel="icon" href="favicon.ico" type="image/x-icon">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Work+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com" defer></script>
+
+  <!-- Custom Styles -->
+  <style>
+    body {
+      font-family: 'Work Sans', sans-serif;
+      overflow-x: hidden;
+      background-color: #fff;
+      color: #333;
+    }
+
+    /* Reusable Animations */
+    @keyframes fadeUp {
+      0% { opacity: 0; transform: translateY(30px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { opacity: 0; animation: fadeUp 1.2s ease-out forwards; }
+
+    @keyframes splitReveal {
+      0% { clip-path: inset(0 0 0 0); }
+      50% { clip-path: inset(50% 0 50% 0); }
+      100% { clip-path: inset(0 0 0 0); }
+    }
+    .split { animation: splitReveal 1.2s forwards; }
+
+    @keyframes borderRun {
+      0%, 100% { border-color: white transparent transparent transparent; }
+      25% { border-color: white white transparent transparent; }
+      50% { border-color: white white white transparent; }
+      75% { border-color: white white white white; }
+    }
+    .animate-borderRun { animation: borderRun 5s linear infinite; }
+
+    /* Mobile Navbar Fix */
+    @media (max-width: 767px) {
+      nav {
+        margin: 0 !important;
+        border-radius: 0 !important;
+        width: 100% !important;
+      }
+    }
+
+    /* Hero Section */
+    .image-container {
+      position: relative;
+      overflow: hidden;
+      height: 100vh;
+    }
+    .slide {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      opacity: 0;
+      transition: opacity 1s ease;
+    }
+    .slide.active { opacity: 1; }
+
+  </style>
+</head>
+
+<body>
+  <!-- Header / Navbar -->
+  <header>
+    <nav class="fixed top-0 left-0 right-0 z-50 bg-white/90 backdrop-blur-sm flex justify-between items-center px-6 py-4 md:mx-8 md:mt-4 md:w-[calc(100%-4rem)] fade-up shadow-sm">
+      <!-- Menu Links -->
+      <div id="navLinks" class="hidden md:flex gap-6 text-sm text-gray-700">
+        <a href="#about" class="hover:text-green-700">About</a>
+        <a href="#news" class="hover:text-green-700">News</a>
+        <a href="#services" class="hover:text-green-700">Services</a>
+        <a href="#team" class="hover:text-green-700">Our Team</a>
+        <a href="#contact" class="hover:text-green-700">Enquiry</a>
+      </div>
+
+      <!-- Contact Button -->
+      <a href="#contact" class="border border-gray-700 px-4 py-2 flex items-center gap-2 hover:bg-gray-100 text-sm md:text-base">
+        Contact Us <span>→</span>
+      </a>
+
+      <!-- Mobile Menu Button -->
+      <button id="menuBtn" class="md:hidden flex items-center justify-center w-10 h-10">
+        <img src="menu icon.png" alt="Menu" width="36" height="36" loading="lazy">
+      </button>
+    </nav>
+
+    <!-- Mobile Dropdown -->
+    <div id="mobileMenu"
+      class="fixed top-[64px] left-0 right-0 bg-white/95 backdrop-blur-sm shadow-lg flex flex-col items-center gap-4 py-6 text-gray-700 text-base font-medium transform -translate-y-full transition-transform duration-300 md:hidden z-40">
+      <a href="#about">About</a>
+      <a href="#news">News</a>
+      <a href="#services">Services</a>
+      <a href="#team">Our Team</a>
+      <a href="#contact">Make Enquiry</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="relative w-full h-screen" aria-label="Hero slideshow">
+    <div class="image-container">
+      <div class="slide active" style="background-image:url('image1.png');"></div>
+      <div class="slide" style="background-image:url('image2.jpg');"></div>
+      <div class="slide" style="background-image:url('image3.jpg');"></div>
+      <div class="slide" style="background-image:url('image4.jpg');"></div>
+    </div>
+
+    <!-- Hero Text -->
+    <div class="absolute inset-0 flex flex-col justify-center text-white fade-up px-6 md:pl-[135px]">
+      <p class="text-sm md:text-base mb-2">Welcome To TenTwenty Farms</p>
+      <h1 class="text-[46px] md:text-[64px] font-normal leading-tight">From Our Farms<br>To Your Hands</h1>
+    </div>
+
+    <!-- Slide Navigation -->
+    <div class="absolute bottom-8 flex items-center space-x-8 px-6 md:pl-[135px]">
+      <button id="nextSlideBtn" aria-label="Next slide" class="relative w-20 h-20 flex items-center justify-center cursor-pointer group">
+        <div class="absolute inset-0 border-4 border-transparent border-t-white rounded-sm animate-borderRun"></div>
+        <div class="relative w-16 h-16 overflow-hidden">
+          <img id="thumb" src="farm3.jpg" alt="Next slide preview" class="w-full h-full object-cover">
+          <div class="absolute inset-0 flex items-center justify-center text-white text-sm bg-black/40 group-hover:bg-black/60 transition">Next</div>
+        </div>
+      </button>
+
+      <!-- Counter -->
+      <div class="text-white text-sm">
+        <span id="slideCount">01</span> —— 04
+      </div>
+    </div>
+  </section>
+
+  <!-- Products Section -->
+  <section id="products" class="py-24 bg-[#F8F2ED] text-center overflow-hidden">
+    <h2 class="text-3xl font-medium mb-3">Quality Products</h2>
+    <p class="text-gray-600 max-w-2xl px-8 md:mx-auto mb-12 my-12">
+      Lorem ipsum dolor sit amet, consectetur adipiscing elit, sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris nisi ut aliquip ex ea commodo consequat.
+    </p>
+
+    <!-- Carousel -->
+    <div id="flowerCarousel" class="relative w-full flex justify-center items-center select-none my-12">
+      <div id="flowerTrack" class="flex gap-12 transition-transform duration-500 ease-out">
+        <div class="flower-slide w-[240px] shrink-0 rotate-[-12deg] opacity-60">
+          <img src="QPimage1.png"
+               alt="Leaf garden bench" class="rounded-lg w-full h-[340px] object-cover" loading="lazy">
+        </div>
+        <div class="flower-slide w-[240px] shrink-0 rotate-[-6deg] opacity-80">
+          <img src="QPimage2.png"
+               alt="Gardening" class="rounded-lg w-full h-[340px] object-cover" loading="lazy">
+        </div>
+        <div class="flower-slide w-[260px] shrink-0 scale-110 rotate-0 opacity-100">
+          <img src="QPimage3.png"
+               alt="Farm produce" class="rounded-lg w-full h-[380px] object-cover" loading="lazy">
+        </div>
+        <div class="flower-slide w-[240px] shrink-0 rotate-[6deg] opacity-80">
+          <img src="QPimage4.jpg"
+               alt="Season bright flowers" class="rounded-lg w-full h-[340px] object-cover" loading="lazy">
+        </div>
+        <div class="flower-slide w-[240px] shrink-0 rotate-[12deg] opacity-60">
+          <img src="QPimage5.jpg"
+               alt="Poltery" class="rounded-lg w-full h-[340px] object-cover" loading="lazy">
+        </div>
+      </div>
+    </div>
+
+    <!-- Info -->
+    <div id="flowerInfo" class="mt-10 transition-opacity duration-500">
+      <h3 class="text-xl font-medium">Good harvest</h3>
+      <p class="text-gray-500 text-sm">A tradition of natural growth and responsible farming.</p>
+    </div>
+  </section>
+
+  <!-- Scripts -->
+  <script defer>
+    // Mobile Menu Toggle
+    const menuBtn = document.getElementById("menuBtn");
+    const mobileMenu = document.getElementById("mobileMenu");
+    menuBtn.addEventListener("click", () => {
+      mobileMenu.classList.toggle("translate-y-0");
+      mobileMenu.classList.toggle("-translate-y-full");
+    });
+
+    // Hero Slideshow
+    const heroSlides = document.querySelectorAll(".slide");
+    const thumb = document.getElementById("thumb");
+    const slideCount = document.getElementById("slideCount");
+    const nextSlideBtn = document.getElementById("nextSlideBtn");
+    let heroIndex = 0;
+    const totalSlides = heroSlides.length;
+
+    function changeHeroSlide() {
+      heroSlides[heroIndex].classList.remove("active");
+      heroSlides[heroIndex].classList.add("split");
+      heroIndex = (heroIndex + 1) % totalSlides;
+      heroSlides[heroIndex].classList.add("active");
+
+      const nextIndex = (heroIndex + 1) % totalSlides;
+      const nextBg = heroSlides[nextIndex].style.backgroundImage.slice(5, -2);
+      thumb.src = nextBg;
+      slideCount.textContent = String(heroIndex + 1).padStart(2, "0");
+    }
+
+    let heroInterval = setInterval(changeHeroSlide, 5000);
+    nextSlideBtn.addEventListener("click", () => {
+      clearInterval(heroInterval);
+      changeHeroSlide();
+      heroInterval = setInterval(changeHeroSlide, 5000);
+    });
+
+    // Flower Carousel
+    const flowerTrack = document.getElementById("flowerTrack");
+    const flowerSlides = document.querySelectorAll(".flower-slide");
+    const flowerInfo = document.getElementById("flowerInfo");
+
+    const flowerData = [
+      { title: "Leaf Tones", desc: "Pattern-rich greenhouse grown foliage." },
+      { title: "Garden Raised", desc: "Naturally nurtured for vibrant bloom." },
+      { title: "Good harvest", desc: "A tradition of natural growth and responsible farming." },
+      { title: "Season Bright", desc: "Bold flowers harvested with care." },
+      { title: "Bed of Petals", desc: "Lovingly cultivated to last longer." }
+    ];
+
+    let flowerIndex = 2;
+    function updateFlowerSlides() {
+      flowerSlides.forEach((slide, i) => {
+        slide.style.transition = "0.5s";
+        slide.style.transform = `
+          scale(${i === flowerIndex ? 1.12 : 1})
+          rotate(${(i - flowerIndex) * 6}deg)
+        `;
+        slide.style.opacity = i === flowerIndex ? 1 : 0.6;
+      });
+      flowerInfo.style.opacity = 0;
+      setTimeout(() => {
+        flowerInfo.innerHTML = `
+          <h3 class='text-xl font-medium'>${flowerData[flowerIndex].title}</h3>
+          <p class='text-gray-500 text-sm'>${flowerData[flowerIndex].desc}</p>
+        `;
+        flowerInfo.style.opacity = 1;
+      }, 150);
+
+      const offset = (flowerIndex * 308); // width + gap
+      flowerTrack.style.transform = `translateX(calc(50% - ${offset + 130}px))`;
+    }
+
+    updateFlowerSlides();
+
+    let startX = 0;
+    flowerTrack.addEventListener("mousedown", e => startX = e.clientX);
+    flowerTrack.addEventListener("mouseup", e => {
+      if (e.clientX < startX - 50 && flowerIndex < flowerSlides.length - 1) flowerIndex++;
+      if (e.clientX > startX + 50 && flowerIndex > 0) flowerIndex--;
+      updateFlowerSlides();
+    });
+    flowerTrack.addEventListener("touchstart", e => startX = e.touches[0].clientX);
+    flowerTrack.addEventListener("touchend", e => {
+      if (e.changedTouches[0].clientX < startX - 50 && flowerIndex < flowerSlides.length - 1) flowerIndex++;
+      if (e.changedTouches[0].clientX > startX + 50 && flowerIndex > 0) flowerIndex--;
+      updateFlowerSlides();
+    });
+  </script>
+</body>
+</html>
